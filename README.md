@@ -90,13 +90,17 @@ file, and there's nothing to download.
 
 1. In Home Assistant, install **ESPHome Device Builder** if you don't have it, and open it. Check that its Secrets
    contain `wifi_ssid` and `wifi_password`.
-2. Create a new device named `screenbar-halo2`, choosing ESP32-S3 if asked. Skip the install for now.
+2. Choose **Create new project** and select **Generic ESP32-S3 Board**. Name the device `screenbar-halo2`, and skip
+   the install for now.
 3. Open the new device's configuration and copy the API encryption key, the `key:` value under `api:`.
 4. Replace everything in the editor with the contents of
    [`esphome/screenbar-halo2.yaml`](esphome/screenbar-halo2.yaml). GitHub's **Copy raw file** button copies it.
 5. Near the top, paste your key into `api_key` and choose a `recovery_password` of at least 8 characters. If Builder
    didn't make a key, you can generate one on the [ESPHome API page](https://esphome.io/components/api.html).
 6. Save, plug in the board and choose **Install**. The first install must be over USB; later ones can use Wi-Fi.
+
+> **Asked to "Select matching board"?** This happens if you started from **Empty Configuration**, which Builder sets up
+> for a plain ESP32. Pick **Generic ESP32-S3 Board** and continue. The pasted file sets the rest of the board options.
 
 For the USB install, either plug the board into the Home Assistant machine, or plug it into your computer and use
 Chrome or Edge (this needs Home Assistant over HTTPS). You can also let Builder download the firmware and install it at
