@@ -16,15 +16,15 @@ ESPHome, in a 3D-printed snap-fit case you can screw under your desk.
 | Part | Notes |
 |---|---|
 | [Waveshare ESP32-S3-LR1121-HF with USB-C adapter board and FFC cable](https://link.amazon/B01ehQjBc) (affiliate link) | Get the **HF** version, with the USB adapter and cable |
-| BenQ ScreenBar Halo 2 | With its original controller, which you need for pairing |
+| [BenQ ScreenBar Halo 2](https://link.amazon/B08RZklK8) (affiliate link) | With its original controller, which you need for pairing |
 | USB-C data cable and USB power | A charge-only cable won't flash the board |
 | About 4 flat-head wood screws, #6 or #8 | Optional, for mounting |
 | Filament | PETG recommended |
 
 You also need Home Assistant and ESPHome, for example the ESPHome Device Builder app/add-on.
 
-*As an Amazon Associate I earn from qualifying purchases. The link above is an affiliate link: I may earn a
-commission if you buy through it, at no extra cost to you.*
+*As an Amazon Associate I earn from qualifying purchases. The two links above marked "affiliate link" are
+affiliate links: I may earn a commission if you buy through them, at no extra cost to you.*
 
 ## 2. Print the case
 
