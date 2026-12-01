@@ -9,6 +9,10 @@ ESPHome, in a 3D-printed snap-fit case you can screw under your desk.
 
 I have mine mounted underneath my desk and it is working perfectly.
 
+![The finished case screwed to the underside of a wooden desk, with the USB cable plugged in](images/case-mounted.jpg)
+
+*Mounted under my desk, here with the SMA base. The red glow is the board's power LED showing through the lid.*
+
 1. [Get the parts](#1-get-the-parts)
 2. [Print the case](#2-print-the-case)
 3. [Connect the hardware](#3-connect-the-hardware)
