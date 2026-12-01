@@ -72,12 +72,13 @@ halo2:
   busy_pin: GPIO41
   irq_pin: GPIO38
 
-  # Replace the 0x00 values with your lamp's address (register order), on 2405 MHz.
-  # To pair with a different lamp: delete these three lines, set auto_discover: true,
-  # then use the remote near the board until "Radio address" fills in.
-  auto_discover: false
-  radio_address: [0x00, 0x00, 0x00, 0x00]
-  radio_channel: 5
+  # Finds your lamp: adjust brightness on the original controller, near the board,
+  # until "Radio address" fills in. The result is saved across restarts.
+  auto_discover: true
+  # Optional: to set a known address instead, uncomment both lines and fill them in.
+  # The channel is 5, 46 or 75 (2405, 2446 or 2475 MHz).
+  # radio_address: [0x00, 0x00, 0x00, 0x00]
+  # radio_channel: 5
 
   # Validated RF settings for this board
   frequency_deviation_hz: 160000
