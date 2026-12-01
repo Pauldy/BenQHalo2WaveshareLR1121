@@ -3,6 +3,10 @@
 Control a BenQ ScreenBar Halo 2 from Home Assistant with a Waveshare ESP32-S3-LR1121-HF board running
 ESPHome, in a 3D-printed snap-fit case you can screw under your desk.
 
+![Printed cases: the SMA version closed with its lid on, and the closed-end base empty](images/cases.jpg)
+
+*Top: SMA base with the lid on. Bottom: closed-end base.*
+
 I have mine mounted underneath my desk and it is working perfectly.
 
 ![The finished case screwed to the underside of a wooden desk, with the USB cable plugged in](images/case-mounted.jpg)
@@ -58,8 +62,14 @@ Do this with the power disconnected. The RF board must **not** have header pins 
 4. The connector labelled **LoRa** isn't used by this firmware and can stay empty. Reattach its antenna before
    installing any firmware that uses that band.
 
-I tested this antenna setup and it works. Keep both 2.4 GHz antennas connected whenever the board is powered. Leave the boards out of the case until the
+Keep both 2.4 GHz antennas connected whenever the board is powered. Leave the boards out of the case until the
 firmware is working.
+
+![Open case and lid, with the RF board, ribbon cable, USB adapter and antennas inside](images/case-open.jpg)
+
+*How everything fits, with the ribbon not yet folded down. One strip antenna is on Wi-Fi (beside pins 0 and 1, at the
+ribbon end) and the other is on 2.4G (beside pin 12). This is the SMA base, so the SMA lead is on LoRa (beside pin R),
+which this firmware doesn't use. I tested this antenna setup and it works.*
 
 ## 4. Set up the firmware
 
