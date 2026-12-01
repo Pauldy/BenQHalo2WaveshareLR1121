@@ -109,7 +109,7 @@ Chrome or Edge (this needs Home Assistant over HTTPS). You can also let Builder 
 | `esp32`, `logger`, `ota` | Builder | No |
 | `packages`, `psram`, `external_components`, `spi` | This repo | No |
 | `halo2` | This repo | Optional: entity names, starting brightness, or a known lamp address. Leave the pins and RF settings alone |
-| `sensor`, `button` | This repo | Optional |
+| `time`, `debug`, `binary_sensor`, `sensor`, `text_sensor`, `button` | This repo | Optional |
 
 **If something goes wrong**
 
@@ -168,8 +168,16 @@ To open it, lift both thumb ledges at the end opposite the USB connector.
 | Ultrasonic sensor | Presence detection and its timeout |
 | Radio status, Radio address | Diagnostics |
 | Wi-Fi signal | Signal strength in dBm, updated every minute. Closer to 0 is stronger |
+| Connection * | Whether the bridge is connected to Home Assistant |
+| Last restart, Reset reason * | When the bridge last started, and why |
+| Chip temperature * | The ESP32's own temperature, which runs warmer than the room |
+| IP address, ESPHome version * | Device details |
 | Discover lamp address | Starts a new pairing scan |
 | Resend current state, Restart | Troubleshooting |
+| Safe mode * | Restarts with only logging, Wi-Fi and updates running, to recover from a bad update |
+
+\* Off by default. To turn one on, open the device in Home Assistant, select the entity (you may need to show disabled
+entities first) and enable it.
 
 ## Credits
 

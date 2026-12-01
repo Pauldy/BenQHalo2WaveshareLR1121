@@ -94,11 +94,51 @@ halo2:
   discover_button:
     name: "Discover lamp address"
 
+# Device health, shown as diagnostics in Home Assistant. Entities with disabled_by_default
+# are there but turned off: enable the ones you want on the device page.
+time:
+  - platform: homeassistant  # for the "Last restart" time
+
+debug:  # for "Reset reason"
+
+binary_sensor:
+  - platform: status
+    name: "Connection"
+    disabled_by_default: true
+    entity_category: diagnostic
+
 sensor:
   - platform: wifi_signal
     name: "Wi-Fi signal"
     update_interval: 60s
     entity_category: diagnostic
+  - platform: uptime
+    type: timestamp
+    name: "Last restart"
+    disabled_by_default: true
+    entity_category: diagnostic
+  - platform: internal_temperature
+    name: "Chip temperature"
+    disabled_by_default: true
+    update_interval: 60s
+    entity_category: diagnostic
+
+text_sensor:
+  - platform: wifi_info
+    ip_address:
+      name: "IP address"
+      disabled_by_default: true
+      entity_category: diagnostic
+  - platform: version
+    name: "ESPHome version"
+    disabled_by_default: true
+    hide_timestamp: true
+    entity_category: diagnostic
+  - platform: debug
+    reset_reason:
+      name: "Reset reason"
+      disabled_by_default: true
+      entity_category: diagnostic
 
 button:
   - platform: template
@@ -108,3 +148,7 @@ button:
       - lambda: id(screenbar).resend();
   - platform: restart
     name: "Restart"
+  - platform: safe_mode
+    name: "Safe mode"
+    disabled_by_default: true
+    entity_category: diagnostic
