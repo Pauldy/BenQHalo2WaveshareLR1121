@@ -14,7 +14,7 @@ I have mine mounted underneath my desk and it is working perfectly.
 
 - **3D-printable case:** a snap-fit two-part case for the board, its USB-C adapter and the ribbon cable. It has screw
   ears for under-desk mounting, RESET and BOOT keys in the lid, and a choice of closed or SMA base.
-- **ESPHome config:** one file that finds your lamp and adds its controls to Home Assistant.
+- **ESPHome config:** one file to paste into ESPHome Device Builder that finds your lamp and adds its controls to Home Assistant.
 - **This guide:** parts, printing, wiring, firmware, pairing and mounting.
 
 **What you control:** power, brightness and color temperature, front and back lights separately, auto brightness and
@@ -37,10 +37,8 @@ No soldering is needed.
 | [Waveshare ESP32-S3-LR1121-HF with USB-C adapter board and FFC cable](https://link.amazon/B01ehQjBc) (affiliate link) | Get the **HF** version, with the USB adapter and cable |
 | [BenQ ScreenBar Halo 2](https://link.amazon/B08RZklK8) (affiliate link) | With its original controller, which you need for pairing |
 | USB-C data cable and USB power | A charge-only cable won't flash the board |
-| 4 flat-head wood screws, #6 or #8 | Optional, for mounting. Holes are 4.5 mm with a 9 mm countersink |
-| Filament | PETG recommended |
 
-You also need Home Assistant and ESPHome, for example the ESPHome Device Builder app/add-on.
+You also need Home Assistant with the ESPHome Device Builder app.
 
 *As an Amazon Associate I earn from qualifying purchases. The two links above marked "affiliate link" are
 affiliate links: I may earn a commission if you buy through them, at no extra cost to you.*
@@ -77,38 +75,48 @@ Do this with the power disconnected. The RF board must **not** have header pins 
 4. The connector labelled **LoRa** isn't used by this firmware and can stay empty. Reattach its antenna before
    installing any firmware that uses that band.
 
-Keep both 2.4 GHz antennas connected whenever the board is powered. Leave the boards out of the case until the
-firmware is working.
+Keep both 2.4 GHz antennas connected whenever the board is powered.
 
 ![Open case and lid, with the RF board, ribbon cable, USB adapter and antennas inside](images/case-open.jpg)
 
 *How everything fits, with the ribbon not yet folded down. One strip antenna is on Wi-Fi (beside pins 0 and 1, at the
 ribbon end) and the other is on 2.4G (beside pin 12). This is the SMA base, so the SMA lead is on LoRa (beside pin R),
-which this firmware doesn't use. I tested this antenna setup and it works.*
+which this firmware doesn't use.*
 
 ## 4. Set up the firmware
 
-You need **ESPHome 2026.11.0 or newer**. The config downloads the `halo2` component from
-[NickCao/benq-screenbar-halo2-esphome](https://github.com/NickCao/benq-screenbar-halo2-esphome), pinned to commit
-[`284182a`](https://github.com/NickCao/benq-screenbar-halo2-esphome/commit/284182ace9491ad00c842727d48f1f659e628cb2),
-so there are no component files to copy.
+This uses the **ESPHome Device Builder** app in Home Assistant, version **2026.11.0 or newer**. You copy and paste one
+file, and there's nothing to download.
 
-1. Copy [`esphome/screenbar-halo2.yaml`](esphome/screenbar-halo2.yaml) into your ESPHome folder.
-2. Add the entries from [`esphome/secrets.example.yaml`](esphome/secrets.example.yaml) to your `secrets.yaml`.
-   Generate the API key with `openssl rand -base64 32`, and never share or commit `secrets.yaml`.
-3. Plug in the USB-C cable and install with ESPHome over USB. If the board isn't detected, hold BOOT, tap
-   RESET, release BOOT and try again. Later updates can go over Wi-Fi.
+1. In Home Assistant, install **ESPHome Device Builder** if you don't have it, and open it. Check that its Secrets
+   contain `wifi_ssid` and `wifi_password`.
+2. Create a new device named `screenbar-halo2`, choosing ESP32-S3 if asked. Skip the install for now.
+3. Open the new device's configuration and copy the API encryption key, the `key:` value under `api:`.
+4. Replace everything in the editor with the contents of
+   [`esphome/screenbar-halo2.yaml`](esphome/screenbar-halo2.yaml). GitHub's **Copy raw file** button copies it.
+5. Near the top, paste your key into `api_key` and choose a `recovery_password` of at least 8 characters. If Builder
+   didn't make a key, you can generate one on the [ESPHome API page](https://esphome.io/components/api.html).
+6. Save, plug in the board and choose **Install**. The first install must be over USB; later ones can use Wi-Fi.
+
+For the USB install, either plug the board into the Home Assistant machine, or plug it into your computer and use
+Chrome or Edge (this needs Home Assistant over HTTPS). You can also let Builder download the firmware and install it at
+[web.esphome.io](https://web.esphome.io). If the board isn't detected, hold BOOT, tap RESET, release BOOT and try again.
 
 Lamp discovery is already on. If you know your lamp's address and channel, you can uncomment and fill in those two
 lines in the `halo2:` section instead.
 
+ESPHome downloads the `halo2` component from
+[NickCao/benq-screenbar-halo2-esphome](https://github.com/NickCao/benq-screenbar-halo2-esphome) when it builds, pinned
+to commit
+[`284182a`](https://github.com/NickCao/benq-screenbar-halo2-esphome/commit/284182ace9491ad00c842727d48f1f659e628cb2).
+
 ## 5. Add it to Home Assistant
 
 Accept the discovered ESPHome device, or go to **Settings > Devices & services > Add integration > ESPHome** and
-enter `screenbar-halo2.local` (or the IP address), port `6053` and the API key from `secrets.yaml`.
+enter `screenbar-halo2.local` (or the IP address), port `6053` and the API key from step 4.
 
-If the board can't join your Wi-Fi, it starts a hotspot called **Halo2 recovery**, using the password in
-`halo2_ap_password`.
+If the board can't join your Wi-Fi, it starts a hotspot called **Halo2 recovery**, using your
+`recovery_password`.
 
 ## 6. Pair it with your lamp
 
