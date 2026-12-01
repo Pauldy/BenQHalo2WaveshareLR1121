@@ -3,6 +3,12 @@
 Control a BenQ ScreenBar Halo 2 from Home Assistant with a Waveshare ESP32-S3-LR1121-HF board running
 ESPHome, in a 3D-printed snap-fit case you can screw under your desk.
 
+![Printed cases: the SMA version closed with its lid on, and the closed-end base empty](images/cases.jpg)
+
+*Top: SMA base with the lid on. Bottom: closed-end base.*
+
+I have mine mounted underneath my desk and it is working perfectly.
+
 1. [Get the parts](#1-get-the-parts)
 2. [Print the case](#2-print-the-case)
 3. [Connect the hardware](#3-connect-the-hardware)
@@ -55,6 +61,11 @@ Do this with the power disconnected. The RF board must **not** have header pins 
 Keep both 2.4 GHz antennas connected whenever the board is powered. Leave the boards out of the case until the
 firmware is working.
 
+![Open case with the RF board, ribbon cable, USB adapter and antennas inside](images/case-open.jpg)
+
+*How everything fits, shown in the SMA base with the ribbon not yet folded down. Use this photo for the layout, and
+the steps above for which antenna goes on which connector.*
+
 ## 4. Set up the firmware
 
 You need **ESPHome 2026.11.0 or newer**. The config downloads the `halo2` component from
@@ -106,7 +117,8 @@ Assistant commands are blocked while it's scanning.
 
 1. Seat the USB board on its pins and the RF board in its corner cradles, with the ribbon connectors facing each other.
 2. Fold the ribbon in a loose S over the RF board, toward the BOOT side. The lid's posts come down on the RESET side.
-3. Lay the antennas inside, clear of the lid posts, without sharp bends in the leads.
+3. Leave the strip antennas free-floating inside the case. I left the adhesive backing on and didn't stick them to
+   anything. Keep them clear of the lid posts and avoid sharp bends in the leads.
 4. Start the lid at the USB end, then press down the other end until it clicks. If it resists, check for a
    trapped ribbon or antenna lead.
 5. Hold the base flat under the desk and drive in four #6 or #8 flat-head screws. The ears are 4 mm thick, so check
