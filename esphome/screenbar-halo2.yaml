@@ -94,6 +94,12 @@ halo2:
   discover_button:
     name: "Discover lamp address"
 
+sensor:
+  - platform: wifi_signal
+    name: "Wi-Fi signal"
+    update_interval: 60s
+    entity_category: diagnostic
+
 button:
   - platform: template
     name: "Resend current state"

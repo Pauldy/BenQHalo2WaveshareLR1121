@@ -109,7 +109,7 @@ Chrome or Edge (this needs Home Assistant over HTTPS). You can also let Builder 
 | `esp32`, `logger`, `ota` | Builder | No |
 | `packages`, `psram`, `external_components`, `spi` | This repo | No |
 | `halo2` | This repo | Optional: entity names, starting brightness, or a known lamp address. Leave the pins and RF settings alone |
-| `button` | This repo | Optional |
+| `sensor`, `button` | This repo | Optional |
 
 **If something goes wrong**
 
@@ -167,6 +167,7 @@ To open it, lift both thumb ledges at the end opposite the USB connector.
 | Auto brightness | Starts the lamp's automatic adjustment |
 | Ultrasonic sensor | Presence detection and its timeout |
 | Radio status, Radio address | Diagnostics |
+| Wi-Fi signal | Signal strength in dBm, updated every minute. Closer to 0 is stronger |
 | Discover lamp address | Starts a new pairing scan |
 | Resend current state, Restart | Troubleshooting |
 
