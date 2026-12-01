@@ -34,3 +34,14 @@ estimates.
 5. Mount with four #6 or #8 flat-head wood screws, checking the length against the desk thickness.
 
 Do not transmit on a radio port that has no antenna connected.
+
+## ESPHome / Home Assistant
+
+`esphome/screenbar-halo2.yaml` configures the board as a BenQ ScreenBar Halo 2 bridge for Home Assistant.
+It uses the `halo2` component from
+[NickCao/benq-screenbar-halo2-esphome](https://github.com/NickCao/benq-screenbar-halo2-esphome) (MIT), which
+the config loads from a local `components` folder next to it. Copy that project's `components/halo2` there.
+
+1. Add the entries in `esphome/secrets.example.yaml` to your ESPHome `secrets.yaml`.
+2. Replace the `0x00` values in `radio_address` with your lamp's address, or follow the comment above them to
+   discover it.
