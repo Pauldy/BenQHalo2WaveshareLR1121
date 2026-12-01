@@ -101,31 +101,6 @@ For the USB install, either plug the board into the Home Assistant machine, or p
 Chrome or Edge (this needs Home Assistant over HTTPS). You can also let Builder download the firmware and install it at
 [web.esphome.io](https://web.esphome.io). If the board isn't detected, hold BOOT, tap RESET, release BOOT and try again.
 
-**What you might change**
-
-| Section | Where it comes from | Change it? |
-|---|---|---|
-| `esphome`, `wifi`, `api`, `captive_portal` | Builder | Only to use your own name, Wi-Fi or hotspot settings |
-| `esp32`, `logger`, `ota` | Builder | No |
-| `packages`, `psram`, `external_components`, `spi` | This repo | No |
-| `halo2` | This repo | Optional: entity names, starting brightness, or a known lamp address. Leave the pins and RF settings alone |
-| `time`, `debug`, `binary_sensor`, `sensor`, `text_sensor`, `button` | This repo | Optional |
-
-**If something goes wrong**
-
-| Message | What to do |
-|---|---|
-| "Select matching board" | You probably started from **Empty Configuration**, which is set up for a plain ESP32. Create the project with **Generic ESP32-S3 Board** instead |
-| Duplicate key, such as `api` | The same section is in the file twice. Keep Builder's and paste this repo's file only once |
-| `Secret 'wifi_ssid' not defined` | Add `wifi_ssid` and `wifi_password` in Builder's Secrets. It may appear under "Invalid YAML syntax" |
-| No `api` or `wifi` section | Builder had no Wi-Fi details. Add them in Secrets and create the project again |
-| "Your ESPHome version is too old" | Update to ESPHome 2026.11.0 or newer |
-
-ESPHome downloads the `halo2` component from
-[NickCao/benq-screenbar-halo2-esphome](https://github.com/NickCao/benq-screenbar-halo2-esphome) when it builds, pinned
-to commit
-[`284182a`](https://github.com/NickCao/benq-screenbar-halo2-esphome/commit/284182ace9491ad00c842727d48f1f659e628cb2).
-
 ## 5. Add it to Home Assistant
 
 Accept the discovered ESPHome device, or go to **Settings > Devices & services > Add integration > ESPHome** and
