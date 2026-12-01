@@ -14,7 +14,7 @@ I have mine mounted underneath my desk and it is working perfectly.
 
 - **3D-printable case:** a snap-fit two-part case for the board, its USB-C adapter and the ribbon cable. It has screw
   ears for under-desk mounting, RESET and BOOT keys in the lid, and a choice of closed or SMA base.
-- **ESPHome config:** one file to paste into ESPHome Device Builder that finds your lamp and adds its controls to Home Assistant.
+- **ESPHome config:** the Halo 2 parts to paste into an ESPHome Device Builder project. It finds your lamp and adds its controls to Home Assistant.
 - **This guide:** parts, printing, wiring, firmware, pairing and mounting.
 
 **What you control:** power, brightness and color temperature, front and back lights separately, auto brightness and
@@ -85,29 +85,41 @@ which this firmware doesn't use.*
 
 ## 4. Set up the firmware
 
-This uses the **ESPHome Device Builder** app in Home Assistant, version **2026.11.0 or newer**. You copy and paste one
-file, and there's nothing to download.
+This uses the **ESPHome Device Builder** app in Home Assistant, with **ESPHome 2026.11.0 or newer**. Builder creates the
+basic device, and you paste the Halo 2 parts below it. There's nothing to download.
 
-1. In Home Assistant, install **ESPHome Device Builder** if you don't have it, and open it. Check that its Secrets
-   contain `wifi_ssid` and `wifi_password`.
-2. Choose **Create new project** and select **Generic ESP32-S3 Board**. Name the device `screenbar-halo2`, and skip
-   the install for now.
-3. Open the new device's configuration and copy the API encryption key, the `key:` value under `api:`.
-4. Replace everything in the editor with the contents of
-   [`esphome/screenbar-halo2.yaml`](esphome/screenbar-halo2.yaml). GitHub's **Copy raw file** button copies it.
-5. Near the top, paste your key into `api_key` and choose a `recovery_password` of at least 8 characters. If Builder
-   didn't make a key, you can generate one on the [ESPHome API page](https://esphome.io/components/api.html).
-6. Save, plug in the board and choose **Install**. The first install must be over USB; later ones can use Wi-Fi.
-
-> **Asked to "Select matching board"?** This happens if you started from **Empty Configuration**, which Builder sets up
-> for a plain ESP32. Pick **Generic ESP32-S3 Board** and continue. The pasted file sets the rest of the board options.
+1. In Home Assistant, install **ESPHome Device Builder** if you don't have it, and open it.
+2. Choose **Create new project** and select **Generic ESP32-S3 Board**. Name the device (for example ScreenBar), enter
+   your Wi-Fi details if asked, and skip the install for now.
+3. Open the new device's YAML. **Keep everything Builder generated.** It should have these sections: `esphome`,
+   `esp32`, `logger`, `api`, `ota`, `wifi` and `captive_portal`.
+4. Paste the contents of [`esphome/screenbar-halo2.yaml`](esphome/screenbar-halo2.yaml) below it. GitHub's
+   **Copy raw file** button copies it. You don't have to edit anything.
+5. Save, plug in the board and choose **Install**. The first install must be over USB; later ones can use Wi-Fi.
 
 For the USB install, either plug the board into the Home Assistant machine, or plug it into your computer and use
 Chrome or Edge (this needs Home Assistant over HTTPS). You can also let Builder download the firmware and install it at
 [web.esphome.io](https://web.esphome.io). If the board isn't detected, hold BOOT, tap RESET, release BOOT and try again.
 
-Lamp discovery is already on. If you know your lamp's address and channel, you can uncomment and fill in those two
-lines in the `halo2:` section instead.
+**What you might change**
+
+| Section | Where it comes from | Change it? |
+|---|---|---|
+| `esphome`, `wifi`, `api`, `captive_portal` | Builder | Only to use your own name, Wi-Fi or hotspot settings |
+| `esp32`, `logger`, `ota` | Builder | No |
+| `packages`, `psram`, `external_components`, `spi` | This repo | No |
+| `halo2` | This repo | Optional: entity names, starting brightness, or a known lamp address. Leave the pins and RF settings alone |
+| `button` | This repo | Optional |
+
+**If something goes wrong**
+
+| Message | What to do |
+|---|---|
+| "Select matching board" | You probably started from **Empty Configuration**, which is set up for a plain ESP32. Create the project with **Generic ESP32-S3 Board** instead |
+| Duplicate key, such as `api` | The same section is in the file twice. Keep Builder's and paste this repo's file only once |
+| `Secret 'wifi_ssid' not defined` | Add `wifi_ssid` and `wifi_password` in Builder's Secrets. It may appear under "Invalid YAML syntax" |
+| No `api` or `wifi` section | Builder had no Wi-Fi details. Add them in Secrets and create the project again |
+| "Your ESPHome version is too old" | Update to ESPHome 2026.11.0 or newer |
 
 ESPHome downloads the `halo2` component from
 [NickCao/benq-screenbar-halo2-esphome](https://github.com/NickCao/benq-screenbar-halo2-esphome) when it builds, pinned
@@ -117,10 +129,10 @@ to commit
 ## 5. Add it to Home Assistant
 
 Accept the discovered ESPHome device, or go to **Settings > Devices & services > Add integration > ESPHome** and
-enter `screenbar-halo2.local` (or the IP address), port `6053` and the API key from step 4.
+enter the device's hostname (its `name:` in the YAML plus `.local`) or IP address, port `6053` and the API key (`key:` under `api:` in your device's YAML).
 
-If the board can't join your Wi-Fi, it starts a hotspot called **Halo2 recovery**, using your
-`recovery_password`.
+If the board can't join your Wi-Fi, it starts its own recovery hotspot. The name and password are under `ap:` in your
+device's YAML.
 
 ## 6. Pair it with your lamp
 
