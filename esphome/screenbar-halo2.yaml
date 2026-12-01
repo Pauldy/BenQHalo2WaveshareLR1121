@@ -1,13 +1,17 @@
 # BenQ ScreenBar Halo 2 bridge - Waveshare ESP32-S3-LR1121-HF
 # Single-file config for the ESPHome Builder add-on in Home Assistant.
 # Combines NickCao's board profile + common package; the halo2 component is
-# pulled from GitHub (pinned to a tested commit), so no extra files are needed.
-# Requires ESPHome 2026.9.0 or newer.
+# pulled from GitHub (pinned to a commit), so no component files need copying.
+# Requires ESPHome 2026.11.0 or newer.
+#
+# Based on https://github.com/NickCao/benq-screenbar-halo2-esphome, a fork of
+# https://github.com/Termina1/benq-screenbar-halo2-esphome
+# Copyright (c) 2026 Vyacheslav (Termina1), MIT license: see THIRD_PARTY_NOTICES.md
 
 esphome:
   name: screenbar-halo2
   friendly_name: ScreenBar
-  min_version: 2026.9.0
+  min_version: 2026.11.0
 
 esp32:
   variant: esp32s3
@@ -22,8 +26,9 @@ psram:
 
 external_components:
   - source:
-      type: local
-      path: components
+      type: git
+      url: https://github.com/NickCao/benq-screenbar-halo2-esphome
+      ref: 284182ace9491ad00c842727d48f1f659e628cb2  # 2026-12-01, for ESPHome 2026.11
     components: [halo2]
 
 logger:

@@ -57,24 +57,15 @@ firmware is working.
 
 ## 4. Set up the firmware
 
-The config uses the `halo2` component from
-[NickCao/benq-screenbar-halo2-esphome](https://github.com/NickCao/benq-screenbar-halo2-esphome). It isn't
-included here, so copy it in. Its current version asks for ESPHome 2026.11.0 or newer.
+You need **ESPHome 2026.11.0 or newer**. The config downloads the `halo2` component from
+[NickCao/benq-screenbar-halo2-esphome](https://github.com/NickCao/benq-screenbar-halo2-esphome), pinned to commit
+[`284182a`](https://github.com/NickCao/benq-screenbar-halo2-esphome/commit/284182ace9491ad00c842727d48f1f659e628cb2),
+so there are no component files to copy.
 
 1. Copy [`esphome/screenbar-halo2.yaml`](esphome/screenbar-halo2.yaml) into your ESPHome folder.
-2. Copy `components/halo2` from NickCao's project so that the folder looks like this:
-
-   ```
-   esphome/
-     screenbar-halo2.yaml
-     secrets.yaml
-     components/
-       halo2/
-   ```
-
-3. Add the entries from [`esphome/secrets.example.yaml`](esphome/secrets.example.yaml) to your `secrets.yaml`.
+2. Add the entries from [`esphome/secrets.example.yaml`](esphome/secrets.example.yaml) to your `secrets.yaml`.
    Generate the API key with `openssl rand -base64 32`, and never share or commit `secrets.yaml`.
-4. In the `halo2:` section, turn on discovery. Replace these three lines:
+3. In the `halo2:` section, turn on discovery. Replace these three lines:
 
    ```yaml
    auto_discover: false
@@ -90,7 +81,7 @@ included here, so copy it in. Its current version asks for ESPHome 2026.11.0 or 
 
    The zeros are placeholders and won't control a lamp. If you already know your lamp's address and channel,
    keep the three lines and fill them in instead.
-5. Plug in the USB-C cable and install with ESPHome over USB. If the board isn't detected, hold BOOT, tap
+4. Plug in the USB-C cable and install with ESPHome over USB. If the board isn't detected, hold BOOT, tap
    RESET, release BOOT and try again. Later updates can go over Wi-Fi.
 
 ## 5. Add it to Home Assistant
@@ -138,10 +129,17 @@ To open it, lift both thumb ledges at the end opposite the USB connector.
 
 ## Credits
 
-- The `halo2` ESPHome component and its radio work:
-  [NickCao/benq-screenbar-halo2-esphome](https://github.com/NickCao/benq-screenbar-halo2-esphome) (MIT license),
-  which is a fork of [Termina1/benq-screenbar-halo2-esphome](https://github.com/Termina1/benq-screenbar-halo2-esphome).
-  The ESPHome config here is based on NickCao's board profile and common package.
-- Board dimensions: [Waveshare](https://www.waveshare.com/esp32-s3-lr1121.htm).
+- **[Vyacheslav (Termina1)](https://github.com/Termina1/benq-screenbar-halo2-esphome)**: original ESPHome
+  integration for the ScreenBar Halo 2 (MIT).
+- **[NickCao](https://github.com/NickCao/benq-screenbar-halo2-esphome)**: fork with the Waveshare LR1121 support
+  and the `halo2` component used here (MIT). The ESPHome config, pairing steps and antenna notes are based on it.
+- **[kuzmin-no](https://github.com/kuzmin-no/BenQ_ScreenBar_HALO_2_HA_integration)**: earlier Halo 2 work that
+  NickCao's project credits for its radio research.
+- **[Waveshare](https://www.waveshare.com/esp32-s3-lr1121.htm)**: dimension drawing used to design the case.
+
+## License
+
+[MIT](LICENSE). The ESPHome config is based on MIT-licensed work by others; see
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 This is an unofficial project, not affiliated with or endorsed by BenQ, Waveshare or Amazon.
