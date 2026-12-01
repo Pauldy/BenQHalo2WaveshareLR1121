@@ -1,47 +1,147 @@
-# Snap-fit case for the Waveshare ESP32-S3-LR1121-HF
+# BenQ ScreenBar Halo 2 bridge for Home Assistant
 
-A 3D-printable, two-part case for the Waveshare ESP32-S3-LR1121-HF board, its USB Type-C adapter board
-(Tiny-Adapter-A) and the 15 cm FFC ribbon cable. It has screw ears for mounting under a desk.
+Control a BenQ ScreenBar Halo 2 from Home Assistant with a Waveshare ESP32-S3-LR1121-HF board running
+ESPHome, in a 3D-printed snap-fit case you can screw under your desk.
 
-- Size: 95.5 x 31 x 18.7 mm (62 mm wide across the ears, 34.6 mm across the lid's thumb ledges)
-- Snap-fit lid with thumb catches, no fasteners
-- USB-C exposed, with a recess for the plug body
-- Flexing RESET and BOOT keys in the lid
-- Two bases: closed end for internal antennas, or with an SMA connector hole
+1. [Get the parts](#1-get-the-parts)
+2. [Print the case](#2-print-the-case)
+3. [Connect the hardware](#3-connect-the-hardware)
+4. [Set up the firmware](#4-set-up-the-firmware)
+5. [Add it to Home Assistant](#5-add-it-to-home-assistant)
+6. [Pair it with your lamp](#6-pair-it-with-your-lamp)
+7. [Close the case and mount it](#7-close-the-case-and-mount-it)
 
-## Files
+## 1. Get the parts
+
+| Part | Notes |
+|---|---|
+| [Waveshare ESP32-S3-LR1121-HF with USB-C adapter board and FFC cable](https://link.amazon/B01ehQjBc) (affiliate link) | Get the **HF** version, with the USB adapter and cable |
+| BenQ ScreenBar Halo 2 | With its original controller, which you need for pairing |
+| USB-C data cable and USB power | A charge-only cable won't flash the board |
+| About 4 flat-head wood screws, #6 or #8 | Optional, for mounting |
+| Filament | PETG recommended |
+
+You also need Home Assistant and ESPHome, for example the ESPHome Device Builder app/add-on.
+
+*As an Amazon Associate I earn from qualifying purchases. The link above is an affiliate link: I may earn a
+commission if you buy through it, at no extra cost to you.*
+
+## 2. Print the case
+
+Print **one base and one lid**.
 
 | File | Use |
 |---|---|
-| `case/base-closed.stl` | Base with a closed end, for internal antennas |
-| `case/base-sma.stl` | Base with a 6.6 mm hole for an SMA bulkhead connector |
-| `case/lid.stl` | Lid, fits either base |
+| [`case/base-closed.stl`](case/base-closed.stl) | Base with a closed end, for antennas inside the case. Use this one for the Halo 2 |
+| [`case/base-sma.stl`](case/base-sma.stl) | Base with a 6.6 mm hole for an SMA bulkhead connector |
+| [`case/lid.stl`](case/lid.stl) | Lid, fits either base |
 
-Print one base and one lid.
+- PETG, 0.2 mm layers, 3-4 walls, no supports. Parts are already oriented (the lid's outer face is on the bed).
+- Outside size is 95.5 x 31 x 18.7 mm, or 62 mm wide across the screw ears.
+- The lid has RESET and BOOT keys and two thumb ledges for opening it.
 
-## Printing
+Board outlines come from Waveshare's dimension drawing; a few component heights are estimates.
 
-PETG recommended, 0.2 mm layers, 3-4 walls, no supports. All parts are already oriented (the lid's outer
-face is on the bed). Board outlines come from Waveshare's dimension drawing; a few component heights are
-estimates.
+## 3. Connect the hardware
 
-## Assembly
+Do this with the power disconnected. The RF board must **not** have header pins soldered.
 
-1. Connect the ribbon and antenna leads. The RF board must not have header pins soldered.
-2. Seat the USB board on its pins and the RF board in its cradles, ribbon connectors facing each other.
-3. Fold the ribbon in a loose S over the RF board, toward the BOOT side.
-4. Close the lid from the USB end and press down the other end.
-5. Mount with four #6 or #8 flat-head wood screws, checking the length against the desk thickness.
+1. Connect the USB adapter to the RF board with the FFC ribbon cable.
+2. Connect a 2.4 GHz antenna to the **Wi-Fi** connector, beside the ribbon connector. It's needed to reach Home Assistant.
+3. Connect the other 2.4 GHz antenna to the connector labelled **2.4G**. It's needed to talk to the lamp.
+4. The connector labelled **LoRa** isn't used by this firmware and can stay empty. Reattach its antenna before
+   installing any firmware that uses that band.
 
-Do not transmit on a radio port that has no antenna connected.
+Keep both 2.4 GHz antennas connected whenever the board is powered. Leave the boards out of the case until the
+firmware is working.
 
-## ESPHome / Home Assistant
+## 4. Set up the firmware
 
-`esphome/screenbar-halo2.yaml` configures the board as a BenQ ScreenBar Halo 2 bridge for Home Assistant.
-It uses the `halo2` component from
-[NickCao/benq-screenbar-halo2-esphome](https://github.com/NickCao/benq-screenbar-halo2-esphome) (MIT), which
-the config loads from a local `components` folder next to it. Copy that project's `components/halo2` there.
+The config uses the `halo2` component from
+[NickCao/benq-screenbar-halo2-esphome](https://github.com/NickCao/benq-screenbar-halo2-esphome). It isn't
+included here, so copy it in. Its current version asks for ESPHome 2026.11.0 or newer.
 
-1. Add the entries in `esphome/secrets.example.yaml` to your ESPHome `secrets.yaml`.
-2. Replace the `0x00` values in `radio_address` with your lamp's address, or follow the comment above them to
-   discover it.
+1. Copy [`esphome/screenbar-halo2.yaml`](esphome/screenbar-halo2.yaml) into your ESPHome folder.
+2. Copy `components/halo2` from NickCao's project so that the folder looks like this:
+
+   ```
+   esphome/
+     screenbar-halo2.yaml
+     secrets.yaml
+     components/
+       halo2/
+   ```
+
+3. Add the entries from [`esphome/secrets.example.yaml`](esphome/secrets.example.yaml) to your `secrets.yaml`.
+   Generate the API key with `openssl rand -base64 32`, and never share or commit `secrets.yaml`.
+4. In the `halo2:` section, turn on discovery. Replace these three lines:
+
+   ```yaml
+   auto_discover: false
+   radio_address: [0x00, 0x00, 0x00, 0x00]
+   radio_channel: 5
+   ```
+
+   with:
+
+   ```yaml
+   auto_discover: true
+   ```
+
+   The zeros are placeholders and won't control a lamp. If you already know your lamp's address and channel,
+   keep the three lines and fill them in instead.
+5. Plug in the USB-C cable and install with ESPHome over USB. If the board isn't detected, hold BOOT, tap
+   RESET, release BOOT and try again. Later updates can go over Wi-Fi.
+
+## 5. Add it to Home Assistant
+
+Accept the discovered ESPHome device, or go to **Settings > Devices & services > Add integration > ESPHome** and
+enter `screenbar-halo2.local` (or the IP address), port `6053` and the API key from `secrets.yaml`.
+
+If the board can't join your Wi-Fi, it starts a hotspot called **Halo2 recovery**, using the password in
+`halo2_ap_password`.
+
+## 6. Pair it with your lamp
+
+1. Keep the original Halo 2 controller near the board and adjust the brightness repeatedly.
+2. Wait until **Radio status** reports that the address was discovered and **Radio address** fills in.
+   It scans three channels and needs three good captures, so allow some time.
+3. Try the **ScreenBar** light in Home Assistant.
+
+The address is saved across restarts. Use **Discover lamp address** to pair with a different lamp. Home
+Assistant commands are blocked while it's scanning.
+
+## 7. Close the case and mount it
+
+1. Seat the USB board on its pins and the RF board in its corner cradles, with the ribbon connectors facing each other.
+2. Fold the ribbon in a loose S over the RF board, toward the BOOT side. The lid's posts come down on the RESET side.
+3. Lay the antennas inside, clear of the lid posts, without sharp bends in the leads.
+4. Start the lid at the USB end, then press down the other end until it clicks. If it resists, check for a
+   trapped ribbon or antenna lead.
+5. Hold the base flat under the desk and drive in four #6 or #8 flat-head screws. The ears are 4 mm thick, so check
+   the screw length against your desk. Drill pilot holes and tighten by hand.
+
+To open it, lift both thumb ledges at the end opposite the USB connector.
+
+## What Home Assistant gets
+
+| Entity | What it does |
+|---|---|
+| ScreenBar | On/off, brightness and color temperature |
+| Lighting mode | Front, back or both |
+| Front brightness, Back brightness | Level of each section |
+| Auto brightness | Starts the lamp's automatic adjustment |
+| Ultrasonic sensor | Presence detection and its timeout |
+| Radio status, Radio address | Diagnostics |
+| Discover lamp address | Starts a new pairing scan |
+| Resend current state, Restart | Troubleshooting |
+
+## Credits
+
+- The `halo2` ESPHome component and its radio work:
+  [NickCao/benq-screenbar-halo2-esphome](https://github.com/NickCao/benq-screenbar-halo2-esphome) (MIT license),
+  which is a fork of [Termina1/benq-screenbar-halo2-esphome](https://github.com/Termina1/benq-screenbar-halo2-esphome).
+  The ESPHome config here is based on NickCao's board profile and common package.
+- Board dimensions: [Waveshare](https://www.waveshare.com/esp32-s3-lr1121.htm).
+
+This is an unofficial project, not affiliated with or endorsed by BenQ, Waveshare or Amazon.
