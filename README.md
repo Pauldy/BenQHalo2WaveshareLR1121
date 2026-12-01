@@ -61,10 +61,11 @@ Do this with the power disconnected. The RF board must **not** have header pins 
 Keep both 2.4 GHz antennas connected whenever the board is powered. Leave the boards out of the case until the
 firmware is working.
 
-![Open case with the RF board, ribbon cable, USB adapter and antennas inside](images/case-open.jpg)
+![Open case and lid, with the RF board, ribbon cable, USB adapter and antennas inside](images/case-open.jpg)
 
-*How everything fits, shown in the SMA base with the ribbon not yet folded down. Use this photo for the layout, and
-the steps above for which antenna goes on which connector.*
+*How everything fits, with the ribbon not yet folded down. One strip antenna is on Wi-Fi (beside pins 0 and 1, at the
+ribbon end) and the other is on 2.4G (beside pin 12). This is the SMA base, so the SMA lead is on LoRa (beside pin R),
+which this firmware doesn't use. I tested this antenna setup and it works.*
 
 ## 4. Set up the firmware
 
